@@ -82,6 +82,22 @@
 		.plan-enlace { position: absolute; top: 50%; right: 4%; transform: translateY(-50%); padding: 12px 20px; border-radius: 999px; background: #1565c0; color: #fff; font-size: 1rem; font-weight: 800; text-decoration: none; box-shadow: 0 8px 18px #0004; }
 		.plan-enlace:hover, .plan-enlace:focus-visible { background: #0d47a1; }
 		.plan-enlace:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+		.curso { border: 0; font-family: Montserrat, sans-serif; }
+		.curso h2 { margin: 0 0 16px; font-family: Anton, sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 400; letter-spacing: 0.03em; text-align: center; text-transform: uppercase; text-shadow: 0 3px 10px #0008; }
+		.curso-descripcion { margin: 0 0 28px; text-align: center; line-height: 1.6; text-shadow: 0 2px 6px #0008; }
+		.curso-form { display: grid; gap: 18px; width: min(560px, 100%); margin: 0 auto; padding: 28px; border-radius: 22px; background: #ffffffee; color: #333; box-shadow: 0 0 0 1px #800000, 0 0 18px #80000088; }
+		.curso-form label { display: grid; gap: 6px; font-weight: 700; }
+		.curso-form input { padding: 12px 14px; border: 2px solid #ccc; border-radius: 12px; font: inherit; font-weight: 400; }
+		.curso-form input:focus { outline: none; border-color: #1565c0; }
+		.curso-form input.falta { border-color: #d00000; background: #fff0f0; animation: sacudir 0.45s ease; }
+		.curso-form label:has(.falta) { color: #d00000; }
+		.curso-enviar { padding: 14px; border: 0; border-radius: 999px; background: #1565c0; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+		.curso-enviar:hover:not(:disabled) { background: #0d47a1; }
+		.curso-enviar:disabled { opacity: 0.6; cursor: wait; }
+		.curso-aviso { margin: 0; text-align: center; font-weight: 700; color: #1b7a1b; }
+		.curso-aviso.error { color: #d00000; }
+		@keyframes sacudir { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+		@media (prefers-reduced-motion: reduce) { .curso-form input.falta { animation: none; } }
 		.instagram-nota { margin: 0 0 20px; line-height: 1.5; text-align: center; text-shadow: 0 2px 6px #0008; }
 		.carrusel { position: relative; overflow: hidden; border-radius: 24px; background: linear-gradient(160deg, #ffb15a 0%, #ff8200 42%, #e26500 100%); box-shadow: 0 18px 40px #0003; }
 		.carrusel-ventana { overflow: hidden; padding: 22px 0 46px; }
@@ -178,6 +194,12 @@
 					<ul>
 						<li><a href="#correos-importantes">Correos importantes</a></li>
 						<li><a href="#tramitar-titulo">Tramitar tu título</a></li>
+					</ul>
+				</li>
+				<li class="con-menu">
+					<span aria-haspopup="true">Cursos</span>
+					<ul>
+						<li><a href="#prueba-formulario">Prueba formulario</a></li>
 					</ul>
 				</li>
 			</ul>
@@ -288,6 +310,19 @@
 		<section id="microcedenciales"><h2>Microcedenciales</h2></section>
 		<section id="correos-importantes"><h2>Correos importantes</h2></section>
 		<section id="tramitar-titulo"><h2>Tramitar tu título</h2></section>
+		<section id="prueba-formulario" class="curso" aria-labelledby="curso-titulo">
+			<h2 id="curso-titulo">Curso de prueba</h2>
+			<p class="curso-descripcion">Completá tus datos para inscribirte a este curso. Todos los campos son obligatorios.</p>
+			<form id="form-inscripcion" class="curso-form" novalidate data-curso="Curso de prueba">
+				<label>Nombre<input type="text" name="Nombre" autocomplete="given-name" required></label>
+				<label>Apellido<input type="text" name="Apellido" autocomplete="family-name" required></label>
+				<label>Dni<input type="text" name="Dni" inputmode="numeric" required></label>
+				<label>Correo<input type="text" name="Correo" autocomplete="email" required></label>
+				<label>Carrera<input type="text" name="Carrera" required></label>
+				<button type="submit" class="curso-enviar">Enviar inscripción</button>
+				<p class="curso-aviso" role="status" aria-live="polite" hidden></p>
+			</form>
+		</section>
 	</main>
 	<footer class="pie">
 		<img src="/img/logo reforma pie.png" alt="Logo de Estudiantes por Ezeiza">
@@ -331,5 +366,6 @@
 
 	</script>
 	<script type="module" src="js/carrusel.js"></script>
+	<script type="module" src="js/inscripcion.js"></script>
 </body>
 </html>
