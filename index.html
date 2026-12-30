@@ -152,6 +152,82 @@
 		.manifiesto-texto h2 { font-size: 1.18em; line-height: 1.2; text-align: center; }
 		.manifiesto-fecha, .manifiesto-firmas { text-align: center; }
 		@media (max-width: 480px) { nav a, nav .con-menu > span { padding: 14px; } nav .con-menu > ul { min-width: 190px; } }
+		.calendario { border: 0; font-family: Montserrat, sans-serif; }
+		.calendario h2 { margin: 0 0 12px; font-family: Anton, sans-serif; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; letter-spacing: 0.03em; text-align: center; text-transform: uppercase; text-shadow: 0 3px 10px #0008; }
+		.calendario h3 { margin: 0 0 16px; color: #ff8200; font-family: Anton, sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+		.calendario h4 { margin: 0 0 10px; color: #b95e00; font-size: 1rem; }
+		.calendario-nota { margin: 0 0 24px; text-align: center; line-height: 1.5; text-shadow: 0 2px 6px #0008; }
+		.cal-meses { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+		.cal-mes-tab { padding: 8px 14px; border: 0; border-radius: 999px; background: #fff; color: #b95e00; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px #0002; transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+		.cal-mes-tab:hover { transform: translateY(-2px); box-shadow: 0 8px 16px #0003; }
+		.cal-mes-tab.activo { background: #1565c0; color: #fff; }
+		.cal-tarjeta, .cal-referencias, .cal-tramites, .cal-feriados { width: min(860px, 100%); margin: 0 auto 28px; padding: 24px; border-radius: 26px; background: #fff; color: #202020; box-shadow: 0 0 0 1px #800000, 0 18px 40px #0004; }
+		.cal-tarjeta:focus-visible { outline: 3px solid #1565c0; outline-offset: 4px; }
+		.cal-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+		.calendario .cal-mes-titulo { margin: 0; color: #ff8200; font-size: clamp(1.6rem, 3.5vw, 2.3rem); letter-spacing: 0.06em; }
+		.cal-nav { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #ff8200; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px #ff820066; transition: transform 0.2s ease, background 0.2s ease; }
+		.cal-nav:hover { background: #e26500; transform: scale(1.1); }
+		.cal-nav:active { transform: scale(0.94); }
+		.cal-semana, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+		.cal-semana { margin-bottom: 8px; color: #888; font-size: 0.8rem; font-weight: 700; text-align: center; text-transform: uppercase; }
+		.cal-dia { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 1; width: 100%; padding: 0; border: 0; border-radius: 12px; background: #f4f4f4; color: #202020; font: inherit; cursor: pointer; box-shadow: 0 2px 4px #0001; transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease, filter 0.3s ease; }
+		.cal-dia:hover, .cal-dia:focus-visible { z-index: 1; transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 22px #0003; }
+		.cal-dia:focus-visible { outline: 3px solid #1565c0; outline-offset: 2px; }
+		.cal-dia.finde { background: #fff1e0; }
+		.cal-dia.hoy { outline: 2px solid #1565c0; outline-offset: 2px; }
+		.cal-dia.seleccionado { outline: 3px solid #202020; outline-offset: 2px; }
+		.cal-dia.atenuado { opacity: 0.28; filter: grayscale(0.7); }
+		.cal-dia.tipo-insc-ingr, .cal-dia.tipo-insc-1c, .cal-dia.tipo-insc-2c, .cal-dia.tipo-art7, .cal-dia.tipo-carreras-2028 { background: #ff8200; color: #fff; }
+		.cal-dia.tipo-insc-ingr { background: #00897b; }
+		.cal-dia.tipo-insc-2c { background: #2e7d32; }
+		.cal-dia.tipo-art7 { background: #6d4c41; }
+		.cal-dia.tipo-carreras-2028 { background: #7b1fa2; }
+		.cal-dia.tipo-receso { background: #4dd0e1; color: #073b44; }
+		.cal-dia.tipo-cursada-ingr { box-shadow: inset 0 0 0 3px #00897b; }
+		.cal-dia.tipo-insc-mesas { box-shadow: inset 0 0 0 3px #d32f2f; }
+		.cal-dia.tipo-examenes { box-shadow: inset 0 0 0 3px #fbc02d; }
+		.cal-dia.tipo-cursada-1c { box-shadow: inset 0 0 0 3px #ff8200; }
+		.cal-dia.tipo-cursada-2c { box-shadow: inset 0 0 0 3px #2e7d32; }
+		.cal-numero { font-size: clamp(0.85rem, 2vw, 1.05rem); font-weight: 700; line-height: 1; }
+		.cal-dia.feriado .cal-numero { min-width: 1.9em; padding: 0.3em 0.35em; border-radius: 999px; background: #1565c0; color: #fff; }
+		.cal-puntos { display: flex; gap: 3px; min-height: 6px; }
+		.cal-puntos i { display: block; width: 6px; height: 6px; border-radius: 50%; }
+		.cal-grid.animar .cal-dia { animation: cal-aparece 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i) * 14ms); }
+		.cal-detalle { min-height: 96px; margin-top: 20px; padding: 18px 20px; border-left: 6px solid #ff8200; border-radius: 18px; background: linear-gradient(135deg, #fff7ee, #fff); box-shadow: 0 8px 20px #0001; }
+		.cal-detalle.animado { animation: cal-aparece 0.4s ease backwards; }
+		.cal-detalle h4 { color: #202020; font-size: 1.05rem; }
+		.cal-detalle ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+		.cal-detalle li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+		.cal-detalle .vacio { margin: 0; color: #666; }
+		.cal-detalle .swatch { flex: 0 0 14px; width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; }
+		.cal-leyenda { display: flex; flex-wrap: wrap; gap: 10px; }
+		.cal-ref { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 999px; background: #f4f4f4; color: #202020; font: inherit; font-size: 0.85rem; font-weight: 600; text-align: left; cursor: pointer; box-shadow: 0 4px 10px #0002; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease; }
+		.cal-ref:hover { transform: translateY(-2px); box-shadow: 0 8px 16px #0003; }
+		.cal-ref:focus-visible { outline: 3px solid #1565c0; outline-offset: 2px; }
+		.cal-ref[aria-pressed="true"] { background: #202020; color: #fff; }
+		.cal-ref .swatch { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; }
+		.cal-tramites-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+		.cal-tramite-card { padding: 18px; border-radius: 18px; background: #fff7ee; box-shadow: 0 6px 16px #0001; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+		.cal-tramite-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px #0002; }
+		.cal-tramite-card ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+		.cal-tramite-card li + li { margin-top: 8px; }
+		.cal-pie-tramites { margin: 16px 0 0; font-size: 0.9rem; text-align: center; }
+		.cal-pie-tramites a { color: #1565c0; font-weight: 700; }
+		.cal-feriados-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+		.cal-feriados-lista li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #eef4ff; line-height: 1.35; transition: transform 0.2s ease; }
+		.cal-feriados-lista li:hover { transform: translateX(4px); }
+		.cal-feriados-lista b { min-width: 96px; color: #1565c0; }
+		@keyframes cal-aparece { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
+		@media (max-width: 700px) {
+			.cal-tarjeta, .cal-referencias, .cal-tramites, .cal-feriados { padding: 16px; border-radius: 18px; }
+			.cal-grid, .cal-semana { gap: 4px; }
+			.cal-dia { border-radius: 8px; }
+			.cal-puntos i { width: 4px; height: 4px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.cal-grid.animar .cal-dia, .cal-detalle.animado { animation: none; }
+			.cal-dia, .cal-nav, .cal-mes-tab, .cal-ref, .cal-tramite-card, .cal-feriados-lista li { transition: none; }
+		}
 	</style>
 </head>
 <body>
@@ -266,7 +342,50 @@
 				</div>
 			</div>
 		</section>
-		<section id="calendario-academico"><h2>Calendario académico</h2></section>
+		<section id="calendario-academico" class="calendario" aria-labelledby="calendario-titulo">
+			<h2 id="calendario-titulo">Calendario académico 2027</h2>
+			<p class="calendario-nota">Elegí un mes, pasá el mouse por un día para ver su detalle o hacé clic para fijarlo. Tocá una referencia para resaltar ese tipo de actividad.</p>
+			<div class="cal-meses" role="tablist" aria-label="Meses de 2027"></div>
+			<div class="cal-tarjeta" tabindex="-1">
+				<header class="cal-cabecera">
+					<button type="button" class="cal-nav" data-paso="-1" aria-label="Mes anterior">‹</button>
+					<h3 class="cal-mes-titulo" id="cal-mes-titulo" aria-live="polite">Enero 2027</h3>
+					<button type="button" class="cal-nav" data-paso="1" aria-label="Mes siguiente">›</button>
+				</header>
+				<div class="cal-semana" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+				<div class="cal-grid" id="cal-grid"></div>
+				<div class="cal-detalle" id="cal-detalle" aria-live="polite"></div>
+			</div>
+			<div class="cal-referencias">
+				<h3>Referencias</h3>
+				<div class="cal-leyenda" id="cal-leyenda"></div>
+			</div>
+			<div class="cal-tramites">
+				<h3>Trámites</h3>
+				<div class="cal-tramites-grid">
+					<article class="cal-tramite-card">
+						<h4>Primer período</h4>
+						<ul>
+							<li><strong>Cambio de carrera o simultaneidad:</strong> SIU Guaraní y SIGUPE, del 25 de enero al 4 de febrero.</li>
+							<li><strong>Solicitud de reincorporación:</strong> SIU Inactivo y SIGUPE, del 25 de enero al 4 de febrero. SIU Activo No Regulares, del 1 al 4 de febrero y del 10 al 11 de marzo.</li>
+							<li><strong>Solicitud de equivalencias:</strong> del 10 de febrero al 3 de septiembre.</li>
+						</ul>
+					</article>
+					<article class="cal-tramite-card">
+						<h4>Segundo período</h4>
+						<ul>
+							<li><strong>Simultaneidad de carrera (misma área):</strong> del 5 al 16 de julio.</li>
+							<li><strong>Solicitud de reincorporación:</strong> SIU Inactivo y SIGUPE, del 5 al 16 de julio. SIU Activo No Regulares, del 11 al 12 de agosto.</li>
+						</ul>
+					</article>
+				</div>
+				<p class="cal-pie-tramites">Guía de trámites: <a href="https://web.upe.edu.ar/guia-de-tramites/" target="_blank" rel="noopener noreferrer">web.upe.edu.ar/guia-de-tramites</a> · Reglamento académico: <a href="https://web.upe.edu.ar/reglamento-academico/" target="_blank" rel="noopener noreferrer">web.upe.edu.ar/reglamento-academico</a></p>
+			</div>
+			<div class="cal-feriados">
+				<h3>Feriados y días no laborables</h3>
+				<ul class="cal-feriados-lista" id="cal-feriados-lista"></ul>
+			</div>
+		</section>
 		<section id="planes-de-estudio" class="planes-estudio" aria-labelledby="planes-titulo">
 			<h2 id="planes-titulo">Planes de estudio 2019</h2>
 			<p class="planes-nota">Descargá el plan de cada carrera desde Google Drive.</p>
@@ -367,5 +486,6 @@
 	</script>
 	<script type="module" src="js/carrusel.js"></script>
 	<script type="module" src="js/inscripcion.js"></script>
+	<script type="module" src="js/calendario.js"></script>
 </body>
 </html>
